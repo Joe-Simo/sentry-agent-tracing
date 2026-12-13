@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rulecheck</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 760px; margin: 3rem auto; padding: 0 1rem; color: #1d1d1f; }
+  form { display: flex; gap: .5rem; } input { flex: 1; padding: .6rem; font: inherit; } button { padding: .6rem 1rem; font: inherit; }
+  .line { border-top: 1px solid #ddd; padding: .75rem 0; } .v { font-weight: 600; } .PASS { color: #1a7f37; } .FAIL { color: #cf222e; } .UNSURE { color: #9a6700; }
+  blockquote { margin: .25rem 0 0; padding-left: .75rem; border-left: 3px solid #ccc; color: #444; }
+</style>
+</head>
+<body>
+<h1>Rulecheck</h1>
+<p>Paste a hackathon rules page URL. The agent answers a 9-line eligibility checklist, each answer backed by a quote from the page. Anything the page does not settle is UNSURE.</p>
+<form id="f"><input id="u" type="url" required placeholder="https://..."><button>Check</button></form>
+<p id="s"></p>
+<div id="out"></div>
+<script>
+const f = document.getElementById("f"), out = document.getElementById("out"), s = document.getElementById("s");
+const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+f.addEventListener("submit", async (e) => {
+  e.preventDefault(); out.innerHTML = ""; s.textContent = "Checking...";
+  const res = await fetch("/api/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: document.getElementById("u").value }) });
+  const r = await res.json();
+  if (!res.ok) { s.textContent = r.error || "Error"; return; }
+  s.innerHTML = `Overall: <span class="v ${r.overall}">${r.overall}</span> (${r.usage.llmCalls} model calls, ${r.durationMs} ms)`;
+  out.innerHTML = r.lines.map((l) => `<div class="line"><span class="v ${l.verdict}">${l.verdict}</span> ${l.id}. ${esc(l.question)}${l.quote ? `<blockquote>${esc(l.quote)}</blockquote>` : ""}<div>${esc(l.reason)}</div></div>`).join("");
+});
+</script>
+</body>
+</html>
