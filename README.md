@@ -98,8 +98,9 @@ Sentry UI screenshots are in `docs/screenshots/`. They are also used in `post/de
 
 | File | View |
 | --- | --- |
-| [01-traces-list-bench.png](docs/screenshots/01-traces-list-bench.png) | Explore, Agents, Traces tab (environment filter "All Envs") |
-| [02-trace-waterfall-evidence.png](docs/screenshots/02-trace-waterfall-evidence.png) | Waterfall of one full-page run, 5.86 min, 131 spans |
+| [01-traces-list-bench.png](docs/screenshots/01-traces-list-bench.png) | Explore, Agents, Traces tab, environment selector "bench", 24H, 63 agent runs |
+| [02-trace-waterfall-evidence.png](docs/screenshots/02-trace-waterfall-evidence.png) | Waterfall scrolled to the evidence run of the contest rules page (root 3.54 min, with `find_evidence` spans) |
+| [02b-trace-waterfall-full-page.png](docs/screenshots/02b-trace-waterfall-full-page.png) | The same trace scrolled to the full-page run of the contest rules page (root 5.86 min, no `find_evidence` spans) |
 | [03-generate-content-nemotron-tokens.png](docs/screenshots/03-generate-content-nemotron-tokens.png) | A `generate_content` span with model and rounded token counts |
 | [04a-find-evidence-input.png](docs/screenshots/04a-find-evidence-input.png) | A `find_evidence` tool span, Input tab |
 | [04b-find-evidence-output.png](docs/screenshots/04b-find-evidence-output.png) | The same tool span, Output tab |

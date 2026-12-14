@@ -90,13 +90,17 @@ For a delivery check, `npm run trace-check` prints the HTTP status Sentry's inge
 
 All screenshots are from the Sentry UI for project `rulecheck-agent`, taken on Dec 14, 2026.
 
-![Explore, Agents, Traces tab: list of invoke_agent Rulecheck traces](https://raw.githubusercontent.com/Joe-Simo/sentry-agent-tracing/main/docs/screenshots/01-traces-list-bench.png)
+![Explore, Agents, Traces tab: list of invoke_agent Rulecheck traces, environment bench](https://raw.githubusercontent.com/Joe-Simo/sentry-agent-tracing/main/docs/screenshots/01-traces-list-bench.png)
 
-*1. Explore, Agents, Traces tab. The project filter is `rulecheck-agent` and the environment filter is "All Envs", so this list mixes the bench, development and production traces. It shows 71 agent runs and 132 tool calls over 24 hours. The visible rows are Rulecheck traces with root durations from 6.36 s to 4.22 min, LLM call and tool call counts, total tokens (0 to 22K) and total cost of $0. The first row shows 4 errors.*
+*1. Explore, Agents, Traces tab. The project filter is `rulecheck-agent`, the environment selector reads "bench", and the range is 24H. It shows 63 agent runs, 112 tool calls and an estimated cost of $0. The visible rows are Rulecheck traces with root durations from 6.36 s to 4.22 min, LLM call and tool call counts, total tokens (0 to 22K) and total cost of $0. The first row shows 4 errors.*
 
-![Waterfall of one Rulecheck agent run, 5.86 min, 131 spans](https://raw.githubusercontent.com/Joe-Simo/sentry-agent-tracing/main/docs/screenshots/02-trace-waterfall-evidence.png)
+![Waterfall scrolled to the evidence run of the contest rules page, 3.54 min](https://raw.githubusercontent.com/Joe-Simo/sentry-agent-tracing/main/docs/screenshots/02-trace-waterfall-evidence.png)
 
-*2. Waterfall of one agent run, trace `60d819327d32`, root duration 5.86 min, 131 spans. The root is `invoke_agent Rulecheck`. Under it, each judged line is a nested `invoke_agent` span holding a `generate_content nvidia/nemotron-3.5-lightning:free` span and a `POST https://openrouter.ai` span. The nine model calls in this run take 12.87 s, 1.09 m, 25.08 s, 1.01 m, 29.50 s, 32.22 s, 35.16 s, 13.83 s and 1.28 m. No `find_evidence` span appears between them, and the call durations match the full-page run on the contest rules page in the bench file (13, 66, 25, 60, 30, 32, 35, 14 and 77 s), so this is a full-page run, not an evidence run. A second `invoke_agent Rulecheck` starts at the bottom of the view.*
+*2. Waterfall of trace `60d819327d32` (131 spans; the header shows the whole trace's root duration of 5.86 min), scrolled to a later `invoke_agent Rulecheck` root that lasts 3.54 min. Under it are `execute_tool extract_text` and, before each model call, an `execute_tool find_evidence` span (0.80 ms, 0.54 ms, 0.56 ms, 1.47 ms). Each model call is a nested `invoke_agent` holding a `generate_content nvidia/nemotron-3.5-lightning:free` span and a `POST https://openrouter.ai` span. The first four model calls take 20.85 s, 21.72 s, 13.89 s and 7.19 s. The bench file (`results/bench-live-2026-12-14.json`) records the evidence run on the contest rules page at 212 s (3.54 min) with per-call latencies of 21, 22, 14 and 7 s, so this root is that evidence run.*
+
+![Waterfall of the full-page run of the contest rules page, 5.86 min](https://raw.githubusercontent.com/Joe-Simo/sentry-agent-tracing/main/docs/screenshots/02b-trace-waterfall-full-page.png)
+
+*2b. The same trace, scrolled to the top, showing the first `invoke_agent Rulecheck` root, which lasts 5.86 min. Each judged line is a nested `invoke_agent` span holding a `generate_content nvidia/nemotron-3.5-lightning:free` span and a `POST https://openrouter.ai` span, and no `find_evidence` span appears between them. The nine model calls take 12.87 s, 1.09 m, 25.08 s, 1.01 m, 29.50 s, 32.22 s, 35.16 s, 13.83 s and 1.28 m. The bench file records the full-page run on the contest rules page at 352 s (5.86 min) with per-call latencies of 13, 66, 25, 60, 30, 32, 35, 14 and 77 s, so this root is that full-page run. Compared with screenshot 2, the full-page root is longer (5.86 min against 3.54 min).*
 
 ![Details of a generate_content span: model, tokens, input](https://raw.githubusercontent.com/Joe-Simo/sentry-agent-tracing/main/docs/screenshots/03-generate-content-nemotron-tokens.png)
 
