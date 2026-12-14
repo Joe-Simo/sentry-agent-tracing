@@ -1,0 +1,455 @@
+{
+ "generatedAt": "2026-12-14T15:13:16.696Z",
+ "provider": "openrouter",
+ "model": "nvidia/nemotron-3.5-lightning:free",
+ "runs": [
+  {
+   "id": "dev-sentry-rules.html|evidence",
+   "fixture": "dev-sentry-rules.html",
+   "source": "https://dev.to/page/sentry-2026-12-02-contest-rules",
+   "strategy": "evidence",
+   "overall": "UNSURE",
+   "modelCalls": 8,
+   "promptTokens": 2204,
+   "completionTokens": 19351,
+   "judgeLatencyMs": 212213.93,
+   "lines": [
+    {
+     "id": 1,
+     "question": "Does any step need Joe's credit card, or any payment or paid plan?",
+     "verdict": "PASS",
+     "quote": "NO ENTRY FEE.",
+     "modelCalled": true,
+     "promptTokens": 273,
+     "completionTokens": 2228,
+     "latencyMs": 20847.38,
+     "downgraded": null
+    },
+    {
+     "id": 2,
+     "question": "Does any step need KYC, an ID document, or phone verification (before a win)?",
+     "verdict": "UNSURE",
+     "quote": "Judges will verify use of Sentry Agent Tracing by reviewing the traces and Sentry screenshots in each Entry's submission post, together with its demo.",
+     "modelCalled": true,
+     "promptTokens": 227,
+     "completionTokens": 2095,
+     "latencyMs": 21723.71,
+     "downgraded": null
+    },
+    {
+     "id": 3,
+     "question": "Does any video need Joe's face or Joe's voice?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 277,
+     "completionTokens": 1464,
+     "latencyMs": 13894.63,
+     "downgraded": null
+    },
+    {
+     "id": 4,
+     "question": "Is there a live pitch, judging call, interview, demo day, or in-person attendance (before or after winning, except payout paperwork)?",
+     "verdict": "UNSURE",
+     "quote": "Judging Criteria : All qualified entries will be judged by a panel as selected by Sponsor as set forth in the Official Rules.",
+     "modelCalled": true,
+     "promptTokens": 231,
+     "completionTokens": 802,
+     "latencyMs": 7193.74,
+     "downgraded": null
+    },
+    {
+     "id": 5,
+     "question": "Is there a required team-matching meeting or call?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 327,
+     "completionTokens": 1417,
+     "latencyMs": 18278.19,
+     "downgraded": null
+    },
+    {
+     "id": 6,
+     "question": "Does it need an account beyond the ones we already use, other than a free account the bot creates and verifies by itself with no card, phone or ID?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 285,
+     "completionTokens": 3689,
+     "latencyMs": 54479.08,
+     "downgraded": null
+    },
+    {
+     "id": 7,
+     "question": "Does it need an API key, approval, or access that only Joe can request or grant?",
+     "verdict": "UNSURE",
+     "quote": "If the project requires logging in, testing credentials and/or instructions for judges on how best to test the application.",
+     "modelCalled": true,
+     "promptTokens": 217,
+     "completionTokens": 1444,
+     "latencyMs": 15556.98,
+     "downgraded": null
+    },
+    {
+     "id": 8,
+     "question": "Is a tax form (W-9, W-8BEN) or identity affidavit required before the deadline? (After a win is fine.)",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": false,
+     "promptTokens": 0,
+     "completionTokens": 0,
+     "latencyMs": 0,
+     "downgraded": "no_evidence"
+    },
+    {
+     "id": 9,
+     "question": "Is there anything else Joe must personally do (click, approve, sign, record, attend, upload, fill a form)?",
+     "verdict": "UNSURE",
+     "quote": "Follow any instructions on the Contest Page and submit your completed entry (each an \" Entry \").",
+     "modelCalled": true,
+     "promptTokens": 367,
+     "completionTokens": 6212,
+     "latencyMs": 60240.22,
+     "downgraded": null
+    }
+   ]
+  },
+  {
+   "id": "dev-sentry-rules.html|full-page",
+   "fixture": "dev-sentry-rules.html",
+   "source": "https://dev.to/page/sentry-2026-12-02-contest-rules",
+   "strategy": "full-page",
+   "overall": "UNSURE",
+   "modelCalls": 9,
+   "promptTokens": 11012,
+   "completionTokens": 32326,
+   "judgeLatencyMs": 351614.94,
+   "lines": [
+    {
+     "id": 1,
+     "question": "Does any step need Joe's credit card, or any payment or paid plan?",
+     "verdict": "PASS",
+     "quote": "NO ENTRY FEE. NO PURCHASE NECESSARY TO ENTER OR WIN. VOID WHERE PROHIBITED.",
+     "modelCalled": true,
+     "promptTokens": 1209,
+     "completionTokens": 1263,
+     "latencyMs": 12874.46,
+     "downgraded": null
+    },
+    {
+     "id": 2,
+     "question": "Does any step need KYC, an ID document, or phone verification (before a win)?",
+     "verdict": "UNSURE",
+     "quote": "NO ENTRY FEE. NO PURCHASE NECESSARY TO ENTER OR WIN. VOID WHERE PROHIBITED.",
+     "modelCalled": true,
+     "promptTokens": 1212,
+     "completionTokens": 6290,
+     "latencyMs": 65563.48,
+     "downgraded": null
+    },
+    {
+     "id": 3,
+     "question": "Does any video need Joe's face or Joe's voice?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 1237,
+     "completionTokens": 2090,
+     "latencyMs": 25081.5,
+     "downgraded": null
+    },
+    {
+     "id": 4,
+     "question": "Is there a live pitch, judging call, interview, demo day, or in-person attendance (before or after winning, except payout paperwork)?",
+     "verdict": "PASS",
+     "quote": "A demo, either a video or a working link, that shows the agent running.",
+     "modelCalled": true,
+     "promptTokens": 1222,
+     "completionTokens": 5835,
+     "latencyMs": 60459.9,
+     "downgraded": null
+    },
+    {
+     "id": 5,
+     "question": "Is there a required team-matching meeting or call?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 1204,
+     "completionTokens": 2330,
+     "latencyMs": 29505.02,
+     "downgraded": null
+    },
+    {
+     "id": 6,
+     "question": "Does it need an account beyond the ones we already use, other than a free account the bot creates and verifies by itself with no card, phone or ID?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 1274,
+     "completionTokens": 3209,
+     "latencyMs": 32225.29,
+     "downgraded": null
+    },
+    {
+     "id": 7,
+     "question": "Does it need an API key, approval, or access that only Joe can request or grant?",
+     "verdict": "PASS",
+     "quote": "NO ENTRY FEE. NO PURCHASE NECESSARY TO ENTER OR WIN. VOID WHERE PROHIBITED.",
+     "modelCalled": true,
+     "promptTokens": 1212,
+     "completionTokens": 3131,
+     "latencyMs": 35162.51,
+     "downgraded": null
+    },
+    {
+     "id": 8,
+     "question": "Is a tax form (W-9, W-8BEN) or identity affidavit required before the deadline? (After a win is fine.)",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 1224,
+     "completionTokens": 1271,
+     "latencyMs": 13829.11,
+     "downgraded": null
+    },
+    {
+     "id": 9,
+     "question": "Is there anything else Joe must personally do (click, approve, sign, record, attend, upload, fill a form)?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 1218,
+     "completionTokens": 6907,
+     "latencyMs": 76913.67,
+     "downgraded": null
+    }
+   ]
+  },
+  {
+   "id": "dev-sentry-challenge.html|evidence",
+   "fixture": "dev-sentry-challenge.html",
+   "source": "https://dev.to/challenges/sentry-2026-12-02",
+   "strategy": "evidence",
+   "overall": "FAIL",
+   "modelCalls": 9,
+   "promptTokens": 2605,
+   "completionTokens": 24489,
+   "judgeLatencyMs": 249879.19,
+   "lines": [
+    {
+     "id": 1,
+     "question": "Does any step need Joe's credit card, or any payment or paid plan?",
+     "verdict": "PASS",
+     "quote": "NO PURCHASE NECESSARY.",
+     "modelCalled": true,
+     "promptTokens": 300,
+     "completionTokens": 3306,
+     "latencyMs": 27706.97,
+     "downgraded": null
+    },
+    {
+     "id": 2,
+     "question": "Does any step need KYC, an ID document, or phone verification (before a win)?",
+     "verdict": "UNSURE",
+     "quote": "The winner (including each member of a team) may be required to sign and return an affidavit of eligibility and publicity/liability release, and provide any additional tax filing information (such as a W-9, social security number or Federal Tax ID number) within seven (7) business days following the date of your first email notification.",
+     "modelCalled": true,
+     "promptTokens": 264,
+     "completionTokens": 2075,
+     "latencyMs": 23055.12,
+     "downgraded": null
+    },
+    {
+     "id": 3,
+     "question": "Does any video need Joe's face or Joe's voice?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 230,
+     "completionTokens": 3063,
+     "latencyMs": 32341.85,
+     "downgraded": null
+    },
+    {
+     "id": 4,
+     "question": "Is there a live pitch, judging call, interview, demo day, or in-person attendance (before or after winning, except payout paperwork)?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 217,
+     "completionTokens": 1001,
+     "latencyMs": 10017.74,
+     "downgraded": null
+    },
+    {
+     "id": 5,
+     "question": "Is there a required team-matching meeting or call?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 343,
+     "completionTokens": 1744,
+     "latencyMs": 19821.23,
+     "downgraded": null
+    },
+    {
+     "id": 6,
+     "question": "Does it need an account beyond the ones we already use, other than a free account the bot creates and verifies by itself with no card, phone or ID?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 316,
+     "completionTokens": 3314,
+     "latencyMs": 37847.02,
+     "downgraded": null
+    },
+    {
+     "id": 7,
+     "question": "Does it need an API key, approval, or access that only Joe can request or grant?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 279,
+     "completionTokens": 2142,
+     "latencyMs": 19780.95,
+     "downgraded": null
+    },
+    {
+     "id": 8,
+     "question": "Is a tax form (W-9, W-8BEN) or identity affidavit required before the deadline? (After a win is fine.)",
+     "verdict": "PASS",
+     "quote": "The winner (including each member of a team) may be required to sign and return an affidavit of eligibility and publicity/liability release, and provide any additional tax filing information (such as a W-9, social security number or Federal Tax ID number) within seven (7) business days following the date of your first email notification.",
+     "modelCalled": true,
+     "promptTokens": 276,
+     "completionTokens": 2106,
+     "latencyMs": 21794.6,
+     "downgraded": null
+    },
+    {
+     "id": 9,
+     "question": "Is there anything else Joe must personally do (click, approve, sign, record, attend, upload, fill a form)?",
+     "verdict": "FAIL",
+     "quote": "Publish a post on DEV using the submission template above and be sure to include the required challenge tag #sentrychallenge .",
+     "modelCalled": true,
+     "promptTokens": 380,
+     "completionTokens": 5738,
+     "latencyMs": 57513.71,
+     "downgraded": null
+    }
+   ]
+  },
+  {
+   "id": "dev-sentry-challenge.html|full-page",
+   "fixture": "dev-sentry-challenge.html",
+   "source": "https://dev.to/challenges/sentry-2026-12-02",
+   "strategy": "full-page",
+   "overall": "UNSURE",
+   "modelCalls": 9,
+   "promptTokens": 19355,
+   "completionTokens": 35457,
+   "judgeLatencyMs": 376945.49,
+   "lines": [
+    {
+     "id": 1,
+     "question": "Does any step need Joe's credit card, or any payment or paid plan?",
+     "verdict": "PASS",
+     "quote": "NO PURCHASE NECESSARY.",
+     "modelCalled": true,
+     "promptTokens": 2136,
+     "completionTokens": 2037,
+     "latencyMs": 20330.05,
+     "downgraded": null
+    },
+    {
+     "id": 2,
+     "question": "Does any step need KYC, an ID document, or phone verification (before a win)?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 2139,
+     "completionTokens": 2881,
+     "latencyMs": 26507.95,
+     "downgraded": "missing_quote"
+    },
+    {
+     "id": 3,
+     "question": "Does any video need Joe's face or Joe's voice?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 2164,
+     "completionTokens": 6122,
+     "latencyMs": 69351.67,
+     "downgraded": null
+    },
+    {
+     "id": 4,
+     "question": "Is there a live pitch, judging call, interview, demo day, or in-person attendance (before or after winning, except payout paperwork)?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 2149,
+     "completionTokens": 3347,
+     "latencyMs": 35423.14,
+     "downgraded": null
+    },
+    {
+     "id": 5,
+     "question": "Is there a required team-matching meeting or call?",
+     "verdict": "PASS",
+     "quote": "Each participant may submit one entry , individually or as part of a team.",
+     "modelCalled": true,
+     "promptTokens": 2131,
+     "completionTokens": 5176,
+     "latencyMs": 56500.48,
+     "downgraded": null
+    },
+    {
+     "id": 6,
+     "question": "Does it need an account beyond the ones we already use, other than a free account the bot creates and verifies by itself with no card, phone or ID?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 2201,
+     "completionTokens": 7298,
+     "latencyMs": 67365.51,
+     "downgraded": null
+    },
+    {
+     "id": 7,
+     "question": "Does it need an API key, approval, or access that only Joe can request or grant?",
+     "verdict": "PASS",
+     "quote": "No. The free Developer plan includes Agent Tracing with one user, and your first free trial includes unlimited users. No promo code is needed.",
+     "modelCalled": true,
+     "promptTokens": 2139,
+     "completionTokens": 2541,
+     "latencyMs": 27906.9,
+     "downgraded": null
+    },
+    {
+     "id": 8,
+     "question": "Is a tax form (W-9, W-8BEN) or identity affidavit required before the deadline? (After a win is fine.)",
+     "verdict": "PASS",
+     "quote": "The winner (including each member of a team) may be required to sign and return an affidavit of eligibility and publicity/liability release, and provide any additional tax filing information (such as a W-9, social security number or Federal Tax ID number) within seven (7) business days following the date of your first email notification.",
+     "modelCalled": true,
+     "promptTokens": 2151,
+     "completionTokens": 2331,
+     "latencyMs": 23986.57,
+     "downgraded": null
+    },
+    {
+     "id": 9,
+     "question": "Is there anything else Joe must personally do (click, approve, sign, record, attend, upload, fill a form)?",
+     "verdict": "UNSURE",
+     "quote": null,
+     "modelCalled": true,
+     "promptTokens": 2145,
+     "completionTokens": 3724,
+     "latencyMs": 49573.22,
+     "downgraded": null
+    }
+   ]
+  }
+ ]
+}

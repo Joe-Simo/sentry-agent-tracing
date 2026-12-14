@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-12-14T15:38:39.625Z",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "reasoningEffort": "low",
+  "fixture": "dev-sentry-rules.html",
+  "strategy": "evidence",
+  "modelCalls": 8,
+  "promptTokens": 2204,
+  "completionTokens": 20734,
+  "judgeLatencyMs": 253471,
+  "accuracy": {
+    "scored": 5,
+    "correct": 4
+  },
+  "downgraded": [],
+  "verdicts": [
+    "1:PASS",
+    "2:UNSURE",
+    "3:UNSURE",
+    "4:UNSURE",
+    "5:UNSURE",
+    "6:UNSURE",
+    "7:UNSURE",
+    "8:UNSURE",
+    "9:UNSURE"
+  ],
+  "perCall": [
+    {
+      "line": 1,
+      "completionTokens": 3087,
+      "latencyMs": 36118
+    },
+    {
+      "line": 2,
+      "completionTokens": 2023,
+      "latencyMs": 18712
+    },
+    {
+      "line": 3,
+      "completionTokens": 3816,
+      "latencyMs": 43985
+    },
+    {
+      "line": 4,
+      "completionTokens": 1320,
+      "latencyMs": 11534
+    },
+    {
+      "line": 5,
+      "completionTokens": 1302,
+      "latencyMs": 13764
+    },
+    {
+      "line": 6,
+      "completionTokens": 1760,
+      "latencyMs": 50410
+    },
+    {
+      "line": 7,
+      "completionTokens": 1641,
+      "latencyMs": 25117
+    },
+    {
+      "line": 9,
+      "completionTokens": 5785,
+      "latencyMs": 53831
+    }
+  ],
+  "sentSdkRecord": {
+    "transactions": 0,
+    "ok200": 0,
+    "spans": 0,
+    "ops": {}
+  }
+}

@@ -10,4 +10,5 @@ if (!Sentry.isInitialized()) Sentry.init({
   environment: process.env.SENTRY_ENVIRONMENT ?? "development",
   // Tracing must be on for Agent Tracing; vercelAIIntegration is then on by default.
   tracesSampleRate: 1.0,
+  debug: process.env.SENTRY_DEBUG === "1",
 });

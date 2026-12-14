@@ -5,6 +5,7 @@
  */
 import { runRulecheck, type Strategy } from "./agent.js";
 import { CHECKLIST } from "./checklist.js";
+import { GOLD } from "./gold.js";
 import type { LineAnswer, Verdict } from "./judge.js";
 import type { LlmClient } from "./llm.js";
 
@@ -20,6 +21,7 @@ export interface BenchLine {
   promptChars: number;
   latencyMs: number;
   downgraded: string | null;
+  quote: string | null;
 }
 
 export interface BenchRun {
@@ -31,6 +33,9 @@ export interface BenchRun {
   promptChars: number;
   judgeLatencyMs: number;
   wallMs: number;
+  /** Firm hand-labelled lines only (see src/gold.ts). */
+  accuracy: { scored: number; correct: number };
+  downgradedLines: number;
   lines: BenchLine[];
 }
 
@@ -46,7 +51,7 @@ export interface BenchResult {
   generatedAt: string;
   judge: { provider: string; model: string; fake: boolean; tokensEstimated: boolean; note: string };
   fixtures: BenchFixture[];
-  totals: Record<Strategy, { modelCalls: number; promptTokens: number; completionTokens: number; promptChars: number; judgeLatencyMs: number }> & {
+  totals: Record<Strategy, { modelCalls: number; promptTokens: number; completionTokens: number; promptChars: number; judgeLatencyMs: number; scored: number; correct: number; downgradedLines: number }> & {
     agree: number;
     total: number;
   };
@@ -71,13 +76,16 @@ function toBenchLine(l: LineAnswer): BenchLine {
     promptChars: l.call?.promptChars ?? 0,
     latencyMs: l.call?.latencyMs ?? 0,
     downgraded: l.downgraded,
+    quote: l.quote,
   };
 }
 
 async function runOne(input: BenchInput, strategy: Strategy, llm: LlmClient): Promise<{ run: BenchRun; pageChars: number; estimated: boolean }> {
   const started = performance.now();
-  const report = await runRulecheck({ input: input.html, llm, strategy });
+  const report = await runRulecheck({ input: input.html, llm, strategy, conversationId: `bench-${input.name}-${strategy}` });
   const lines = report.lines.map(toBenchLine);
+  const gold = GOLD[input.name];
+  const firm = gold ? report.lines.filter((l) => gold[l.id]?.firm) : [];
   return {
     pageChars: report.pageChars,
     estimated: report.usage.estimated,
@@ -90,6 +98,8 @@ async function runOne(input: BenchInput, strategy: Strategy, llm: LlmClient): Pr
       promptChars: report.usage.promptChars,
       judgeLatencyMs: round(lines.reduce((s, l) => s + l.latencyMs, 0)),
       wallMs: round(performance.now() - started),
+      accuracy: { scored: firm.length, correct: firm.filter((l) => gold?.[l.id]?.verdict === l.verdict).length },
+      downgradedLines: report.lines.filter((l) => l.downgraded && l.downgraded !== "no_evidence").length,
       lines,
     },
   };
@@ -122,6 +132,9 @@ export async function runBench(inputs: readonly BenchInput[], llm: LlmClient, no
     completionTokens: fixtures.reduce((t, f) => t + f.runs[s].completionTokens, 0),
     promptChars: fixtures.reduce((t, f) => t + f.runs[s].promptChars, 0),
     judgeLatencyMs: round(fixtures.reduce((t, f) => t + f.runs[s].judgeLatencyMs, 0)),
+    scored: fixtures.reduce((t, f) => t + f.runs[s].accuracy.scored, 0),
+    correct: fixtures.reduce((t, f) => t + f.runs[s].accuracy.correct, 0),
+    downgradedLines: fixtures.reduce((t, f) => t + f.runs[s].downgradedLines, 0),
   });
   return {
     generatedAt: now.toISOString(),
@@ -177,11 +190,12 @@ export function benchMarkdown(r: BenchResult): string {
   out.push("");
   out.push("## Totals");
   out.push("");
-  out.push(`| Strategy | Model calls | Prompt ${tok} | Completion ${tok} | Judge latency ms |`);
-  out.push("| --- | ---: | ---: | ---: | ---: |");
+  out.push(`| Strategy | Model calls | Prompt ${tok} | Completion ${tok} | Judge latency ms | Mean ms per call | Correct on firm gold lines | Lines downgraded by fail-closed checks |`);
+  out.push("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |");
   for (const s of STRATEGIES) {
     const t = r.totals[s];
-    out.push(`| ${s} | ${t.modelCalls} | ${t.promptTokens} | ${t.completionTokens} | ${t.judgeLatencyMs} |`);
+    const mean = t.modelCalls > 0 ? round(t.judgeLatencyMs / t.modelCalls) : 0;
+    out.push(`| ${s} | ${t.modelCalls} | ${t.promptTokens} | ${t.completionTokens} | ${t.judgeLatencyMs} | ${mean} | ${t.correct} of ${t.scored} | ${t.downgradedLines} |`);
   }
   const fp = r.totals["full-page"].promptTokens;
   const ev = r.totals.evidence.promptTokens;

@@ -1,0 +1,670 @@
+{
+  "generatedAt": "2026-12-14T15:13:16.696Z",
+  "judge": {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "fake": false,
+    "tokensEstimated": false,
+    "note": "Live model through OpenRouter. Token counts are provider-reported."
+  },
+  "fixtures": [
+    {
+      "name": "dev-sentry-rules.html",
+      "source": "https://dev.to/page/sentry-2026-12-02-contest-rules",
+      "pageChars": 4287,
+      "runs": {
+        "full-page": {
+          "strategy": "full-page",
+          "overall": "UNSURE",
+          "modelCalls": 9,
+          "promptTokens": 11012,
+          "completionTokens": 32326,
+          "promptChars": 46009,
+          "judgeLatencyMs": 351614.94,
+          "wallMs": 351627.54,
+          "accuracy": {
+            "scored": 5,
+            "correct": 3
+          },
+          "downgradedLines": 0,
+          "lines": [
+            {
+              "id": 1,
+              "key": "payment",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 1209,
+              "completionTokens": 1263,
+              "promptChars": 5053,
+              "latencyMs": 12874.46,
+              "downgraded": null,
+              "quote": "NO ENTRY FEE. NO PURCHASE NECESSARY TO ENTER OR WIN. VOID WHERE PROHIBITED."
+            },
+            {
+              "id": 2,
+              "key": "kyc",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 1212,
+              "completionTokens": 6290,
+              "promptChars": 5064,
+              "latencyMs": 65563.48,
+              "downgraded": null,
+              "quote": "NO ENTRY FEE. NO PURCHASE NECESSARY TO ENTER OR WIN. VOID WHERE PROHIBITED."
+            },
+            {
+              "id": 3,
+              "key": "face-voice",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 1237,
+              "completionTokens": 2090,
+              "promptChars": 5176,
+              "latencyMs": 25081.5,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 4,
+              "key": "live",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 1222,
+              "completionTokens": 5835,
+              "promptChars": 5120,
+              "latencyMs": 60459.9,
+              "downgraded": null,
+              "quote": "A demo, either a video or a working link, that shows the agent running."
+            },
+            {
+              "id": 5,
+              "key": "team-matching",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 1204,
+              "completionTokens": 2330,
+              "promptChars": 5037,
+              "latencyMs": 29505.02,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 6,
+              "key": "accounts",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 1274,
+              "completionTokens": 3209,
+              "promptChars": 5310,
+              "latencyMs": 32225.29,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 7,
+              "key": "keys",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 1212,
+              "completionTokens": 3131,
+              "promptChars": 5067,
+              "latencyMs": 35162.51,
+              "downgraded": null,
+              "quote": "NO ENTRY FEE. NO PURCHASE NECESSARY TO ENTER OR WIN. VOID WHERE PROHIBITED."
+            },
+            {
+              "id": 8,
+              "key": "tax",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 1224,
+              "completionTokens": 1271,
+              "promptChars": 5089,
+              "latencyMs": 13829.11,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 9,
+              "key": "other",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 1218,
+              "completionTokens": 6907,
+              "promptChars": 5093,
+              "latencyMs": 76913.67,
+              "downgraded": null,
+              "quote": null
+            }
+          ]
+        },
+        "evidence": {
+          "strategy": "evidence",
+          "overall": "UNSURE",
+          "modelCalls": 8,
+          "promptTokens": 2204,
+          "completionTokens": 19351,
+          "promptChars": 8293,
+          "judgeLatencyMs": 212213.93,
+          "wallMs": 212231.04,
+          "accuracy": {
+            "scored": 5,
+            "correct": 4
+          },
+          "downgradedLines": 0,
+          "lines": [
+            {
+              "id": 1,
+              "key": "payment",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 273,
+              "completionTokens": 2228,
+              "promptChars": 966,
+              "latencyMs": 20847.38,
+              "downgraded": null,
+              "quote": "NO ENTRY FEE."
+            },
+            {
+              "id": 2,
+              "key": "kyc",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 227,
+              "completionTokens": 2095,
+              "promptChars": 848,
+              "latencyMs": 21723.71,
+              "downgraded": null,
+              "quote": "Judges will verify use of Sentry Agent Tracing by reviewing the traces and Sentry screenshots in each Entry's submission post, together with its demo."
+            },
+            {
+              "id": 3,
+              "key": "face-voice",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 277,
+              "completionTokens": 1464,
+              "promptChars": 1049,
+              "latencyMs": 13894.63,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 4,
+              "key": "live",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 231,
+              "completionTokens": 802,
+              "promptChars": 879,
+              "latencyMs": 7193.74,
+              "downgraded": null,
+              "quote": "Judging Criteria : All qualified entries will be judged by a panel as selected by Sponsor as set forth in the Official Rules."
+            },
+            {
+              "id": 5,
+              "key": "team-matching",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 327,
+              "completionTokens": 1417,
+              "promptChars": 1247,
+              "latencyMs": 18278.19,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 6,
+              "key": "accounts",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 285,
+              "completionTokens": 3689,
+              "promptChars": 1047,
+              "latencyMs": 54479.08,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 7,
+              "key": "keys",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 217,
+              "completionTokens": 1444,
+              "promptChars": 824,
+              "latencyMs": 15556.98,
+              "downgraded": null,
+              "quote": "If the project requires logging in, testing credentials and/or instructions for judges on how best to test the application."
+            },
+            {
+              "id": 8,
+              "key": "tax",
+              "verdict": "UNSURE",
+              "modelCalled": false,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "promptChars": 0,
+              "latencyMs": 0,
+              "downgraded": "no_evidence",
+              "quote": null
+            },
+            {
+              "id": 9,
+              "key": "other",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 367,
+              "completionTokens": 6212,
+              "promptChars": 1433,
+              "latencyMs": 60240.22,
+              "downgraded": null,
+              "quote": "Follow any instructions on the Contest Page and submit your completed entry (each an \" Entry \")."
+            }
+          ]
+        }
+      },
+      "agreement": {
+        "agree": 7,
+        "total": 9,
+        "lines": [
+          {
+            "id": 1,
+            "fullPage": "PASS",
+            "evidence": "PASS",
+            "agree": true
+          },
+          {
+            "id": 2,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 3,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 4,
+            "fullPage": "PASS",
+            "evidence": "UNSURE",
+            "agree": false
+          },
+          {
+            "id": 5,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 6,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 7,
+            "fullPage": "PASS",
+            "evidence": "UNSURE",
+            "agree": false
+          },
+          {
+            "id": 8,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 9,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "dev-sentry-challenge.html",
+      "source": "https://dev.to/challenges/sentry-2026-12-02",
+      "pageChars": 7919,
+      "runs": {
+        "full-page": {
+          "strategy": "full-page",
+          "overall": "UNSURE",
+          "modelCalls": 9,
+          "promptTokens": 19355,
+          "completionTokens": 35457,
+          "promptChars": 79777,
+          "judgeLatencyMs": 376945.49,
+          "wallMs": 376956.51,
+          "accuracy": {
+            "scored": 3,
+            "correct": 2
+          },
+          "downgradedLines": 1,
+          "lines": [
+            {
+              "id": 1,
+              "key": "payment",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 2136,
+              "completionTokens": 2037,
+              "promptChars": 8805,
+              "latencyMs": 20330.05,
+              "downgraded": null,
+              "quote": "NO PURCHASE NECESSARY."
+            },
+            {
+              "id": 2,
+              "key": "kyc",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 2139,
+              "completionTokens": 2881,
+              "promptChars": 8816,
+              "latencyMs": 26507.95,
+              "downgraded": "missing_quote",
+              "quote": null
+            },
+            {
+              "id": 3,
+              "key": "face-voice",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 2164,
+              "completionTokens": 6122,
+              "promptChars": 8928,
+              "latencyMs": 69351.67,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 4,
+              "key": "live",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 2149,
+              "completionTokens": 3347,
+              "promptChars": 8872,
+              "latencyMs": 35423.14,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 5,
+              "key": "team-matching",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 2131,
+              "completionTokens": 5176,
+              "promptChars": 8789,
+              "latencyMs": 56500.48,
+              "downgraded": null,
+              "quote": "Each participant may submit one entry , individually or as part of a team."
+            },
+            {
+              "id": 6,
+              "key": "accounts",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 2201,
+              "completionTokens": 7298,
+              "promptChars": 9062,
+              "latencyMs": 67365.51,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 7,
+              "key": "keys",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 2139,
+              "completionTokens": 2541,
+              "promptChars": 8819,
+              "latencyMs": 27906.9,
+              "downgraded": null,
+              "quote": "No. The free Developer plan includes Agent Tracing with one user, and your first free trial includes unlimited users. No promo code is needed."
+            },
+            {
+              "id": 8,
+              "key": "tax",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 2151,
+              "completionTokens": 2331,
+              "promptChars": 8841,
+              "latencyMs": 23986.57,
+              "downgraded": null,
+              "quote": "The winner (including each member of a team) may be required to sign and return an affidavit of eligibility and publicity/liability release, and provide any additional tax filing information (such as a W-9, social security number or Federal Tax ID number) within seven (7) business days following the date of your first email notification."
+            },
+            {
+              "id": 9,
+              "key": "other",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 2145,
+              "completionTokens": 3724,
+              "promptChars": 8845,
+              "latencyMs": 49573.22,
+              "downgraded": null,
+              "quote": null
+            }
+          ]
+        },
+        "evidence": {
+          "strategy": "evidence",
+          "overall": "FAIL",
+          "modelCalls": 9,
+          "promptTokens": 2605,
+          "completionTokens": 24489,
+          "promptChars": 9846,
+          "judgeLatencyMs": 249879.19,
+          "wallMs": 249899.9,
+          "accuracy": {
+            "scored": 3,
+            "correct": 2
+          },
+          "downgradedLines": 0,
+          "lines": [
+            {
+              "id": 1,
+              "key": "payment",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 300,
+              "completionTokens": 3306,
+              "promptChars": 1097,
+              "latencyMs": 27706.97,
+              "downgraded": null,
+              "quote": "NO PURCHASE NECESSARY."
+            },
+            {
+              "id": 2,
+              "key": "kyc",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 264,
+              "completionTokens": 2075,
+              "promptChars": 1037,
+              "latencyMs": 23055.12,
+              "downgraded": null,
+              "quote": "The winner (including each member of a team) may be required to sign and return an affidavit of eligibility and publicity/liability release, and provide any additional tax filing information (such as a W-9, social security number or Federal Tax ID number) within seven (7) business days following the date of your first email notification."
+            },
+            {
+              "id": 3,
+              "key": "face-voice",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 230,
+              "completionTokens": 3063,
+              "promptChars": 851,
+              "latencyMs": 32341.85,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 4,
+              "key": "live",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 217,
+              "completionTokens": 1001,
+              "promptChars": 799,
+              "latencyMs": 10017.74,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 5,
+              "key": "team-matching",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 343,
+              "completionTokens": 1744,
+              "promptChars": 1263,
+              "latencyMs": 19821.23,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 6,
+              "key": "accounts",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 316,
+              "completionTokens": 3314,
+              "promptChars": 1189,
+              "latencyMs": 37847.02,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 7,
+              "key": "keys",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 279,
+              "completionTokens": 2142,
+              "promptChars": 1051,
+              "latencyMs": 19780.95,
+              "downgraded": null,
+              "quote": null
+            },
+            {
+              "id": 8,
+              "key": "tax",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 276,
+              "completionTokens": 2106,
+              "promptChars": 1062,
+              "latencyMs": 21794.6,
+              "downgraded": null,
+              "quote": "The winner (including each member of a team) may be required to sign and return an affidavit of eligibility and publicity/liability release, and provide any additional tax filing information (such as a W-9, social security number or Federal Tax ID number) within seven (7) business days following the date of your first email notification."
+            },
+            {
+              "id": 9,
+              "key": "other",
+              "verdict": "FAIL",
+              "modelCalled": true,
+              "promptTokens": 380,
+              "completionTokens": 5738,
+              "promptChars": 1497,
+              "latencyMs": 57513.71,
+              "downgraded": null,
+              "quote": "Publish a post on DEV using the submission template above and be sure to include the required challenge tag #sentrychallenge ."
+            }
+          ]
+        }
+      },
+      "agreement": {
+        "agree": 6,
+        "total": 9,
+        "lines": [
+          {
+            "id": 1,
+            "fullPage": "PASS",
+            "evidence": "PASS",
+            "agree": true
+          },
+          {
+            "id": 2,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 3,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 4,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 5,
+            "fullPage": "PASS",
+            "evidence": "UNSURE",
+            "agree": false
+          },
+          {
+            "id": 6,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 7,
+            "fullPage": "PASS",
+            "evidence": "UNSURE",
+            "agree": false
+          },
+          {
+            "id": 8,
+            "fullPage": "PASS",
+            "evidence": "PASS",
+            "agree": true
+          },
+          {
+            "id": 9,
+            "fullPage": "UNSURE",
+            "evidence": "FAIL",
+            "agree": false
+          }
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "full-page": {
+      "modelCalls": 18,
+      "promptTokens": 30367,
+      "completionTokens": 67783,
+      "promptChars": 125786,
+      "judgeLatencyMs": 728560.43,
+      "scored": 8,
+      "correct": 5,
+      "downgradedLines": 1
+    },
+    "evidence": {
+      "modelCalls": 17,
+      "promptTokens": 4809,
+      "completionTokens": 43840,
+      "promptChars": 18139,
+      "judgeLatencyMs": 462093.12,
+      "scored": 8,
+      "correct": 6,
+      "downgradedLines": 0
+    },
+    "agree": 13,
+    "total": 18
+  }
+}

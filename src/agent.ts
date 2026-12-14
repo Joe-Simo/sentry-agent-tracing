@@ -150,7 +150,24 @@ export async function runRulecheck(options: RulecheckOptions): Promise<Rulecheck
           prompt = buildJudgePrompt({ line, candidates });
         }
         const callStarted = performance.now();
-        const res = await callModel(options.llm, prompt);
+        let res: LlmResponse;
+        try {
+          res = await callModel(options.llm, prompt);
+        } catch (err) {
+          // Fail closed: a model error (rate limit, timeout) never becomes a PASS or FAIL.
+          usage.llmCalls += 1;
+          lines.push({
+            id: line.id,
+            key: line.key,
+            question: line.question,
+            verdict: "UNSURE",
+            quote: null,
+            reason: "The model call failed: " + (err instanceof Error ? err.message.slice(0, 160) : "unknown error"),
+            modelVerdict: null,
+            downgraded: "model_error",
+          });
+          continue;
+        }
         const call = {
           inputTokens: res.usage.inputTokens ?? 0,
           outputTokens: res.usage.outputTokens ?? 0,

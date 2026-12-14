@@ -12,11 +12,13 @@ import { FIXTURE_LIST, readFixture } from "../src/fixtures.js";
 async function main(): Promise<void> {
   const fake = process.argv.includes("--fake");
   const llm = llmFromEnv(process.env, fake);
-  const inputs = FIXTURE_LIST.map((f) => ({ name: f.name, source: f.source, html: readFixture(f.name) }));
+  const only = process.argv.find((a) => a.startsWith("--fixtures="))?.slice(11).split(",");
+  const tag = process.argv.find((a) => a.startsWith("--tag="))?.slice(6) ?? "";
+  const inputs = FIXTURE_LIST.filter((f) => !only || only.includes(f.name)).map((f) => ({ name: f.name, source: f.source, html: readFixture(f.name) }));
   const result = await runBench(inputs, llm);
   const day = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
   mkdirSync("results", { recursive: true });
-  const base = `results/bench-${day}`;
+  const base = `results/bench-${tag ? tag + "-" : ""}${day}`;
   writeFileSync(`${base}.json`, JSON.stringify(result, null, 2) + "\n");
   const md = benchMarkdown(result);
   writeFileSync(`${base}.md`, md);

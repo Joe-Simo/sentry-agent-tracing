@@ -83,7 +83,7 @@ export async function handleCheck(rawBody: string, deps: CheckDeps = {}): Promis
   }
 
   try {
-    const report = await runRulecheck({ input, llm, strategy, fetchImpl: deps.fetchImpl, maxPageBytes: 3_000_000 });
+    const report = await runRulecheck({ input, llm, strategy, fetchImpl: deps.fetchImpl, maxPageBytes: 3_000_000, conversationId: `web-${crypto.randomUUID()}` });
     if (fixture) report.source = findFixture(fixture)?.source ?? report.source;
     return { status: 200, body: { ...report, judge: judgeLabel(llm), ...(fixture ? { fixture } : {}) } };
   } catch (err) {

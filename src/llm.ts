@@ -62,6 +62,8 @@ export class FakeLlm implements LlmClient {
   }
 }
 
+export type ReasoningEffort = "high" | "medium" | "low" | "minimal" | "none";
+
 export class OpenRouterLlm implements LlmClient {
   readonly provider = "openrouter";
   readonly autoInstrumented = true;
@@ -70,13 +72,16 @@ export class OpenRouterLlm implements LlmClient {
   constructor(
     apiKey: string,
     readonly model: string,
+    private readonly reasoningEffort?: ReasoningEffort,
   ) {
     this.openrouter = createOpenRouter({ apiKey });
   }
 
   async complete(request: LlmRequest): Promise<LlmResponse> {
     const result = await generateText({
-      model: this.openrouter(this.model),
+      model: this.reasoningEffort
+        ? this.openrouter(this.model, { reasoning: { effort: this.reasoningEffort } })
+        : this.openrouter(this.model),
       system: request.system,
       prompt: request.prompt,
       temperature: 0,

@@ -14,7 +14,10 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "bench": "tsx scripts/bench.ts"
+    "bench": "tsx scripts/bench.ts",
+    "recorded": "tsx scripts/recorded.ts",
+    "trace-check": "tsx --import ./src/instrument.ts scripts/trace-check.ts",
+    "reasoning": "tsx --import ./src/instrument.ts scripts/reasoning.ts"
   },
   "dependencies": {
     "@openrouter/ai-sdk-provider": "^3.1.0",

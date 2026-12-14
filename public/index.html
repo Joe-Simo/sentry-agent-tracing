@@ -48,6 +48,12 @@
   </fieldset>
 </form>
 
+<fieldset>
+  <legend>Or see a recorded live-model run</legend>
+  <div class="row"><select id="rec" aria-label="Recorded run"><option value="">Loading...</option></select><button id="brec" type="button">Show recorded run</button></div>
+  <p class="why">The live model runs behind the traces in Sentry. Free models are rate limited, so this page replays runs I recorded on Dec 14 instead of calling one on every visit.</p>
+</fieldset>
+
 <div id="judge"></div>
 <p id="s" class="summary" aria-live="polite"></p>
 <div id="out"></div>
@@ -65,6 +71,21 @@ for (const b of document.querySelectorAll("button[data-mode]")) b.addEventListen
 fetch("/api/check").then((r) => r.json()).then((d) => {
   $("fx").innerHTML = d.fixtures.map((f) => `<option value="${esc(f.name)}">${esc(f.label)}</option>`).join("");
 }).catch(() => { $("fx").innerHTML = '<option value="">Could not load saved pages</option>'; });
+
+let recorded = null;
+fetch("/api/recorded").then((r) => r.json()).then((d) => {
+  recorded = d;
+  $("rec").innerHTML = d.runs.map((r) => `<option value="${esc(r.id)}">${esc(r.fixture.replace(".html", ""))}, ${esc(r.strategy)} prompt</option>`).join("");
+}).catch(() => { $("rec").innerHTML = '<option value="">Could not load recorded runs</option>'; });
+
+$("brec").addEventListener("click", () => {
+  const run = recorded && recorded.runs.find((r) => r.id === $("rec").value);
+  if (!run) return;
+  const sec = (ms) => (ms / 1000).toFixed(1);
+  $("judge").innerHTML = `<div class="banner real">Recorded run, not run now. Model: ${esc(recorded.provider)}/${esc(recorded.model)}, ${esc(recorded.generatedAt.slice(0, 10))}. Token counts and latency are as measured on that run.</div>`;
+  $("s").innerHTML = `Overall: <span class="v ${run.overall}">${run.overall}</span> &middot; ${esc(run.source)}<br><small>${run.modelCalls} model calls, ${run.promptTokens} prompt tokens, ${run.completionTokens} completion tokens, ${sec(run.judgeLatencyMs)} s of model time (${esc(run.strategy)} prompt)</small>`;
+  $("out").innerHTML = run.lines.map((l) => `<div class="line"><div><span class="v ${l.verdict}">${l.verdict}</span> <span class="q">${l.id}. ${esc(l.question)}</span></div>${l.quote ? `<blockquote>"${esc(l.quote)}"</blockquote>` : '<p class="noquote">No quote from the page settles this line.</p>'}<div class="why">${l.modelCalled ? `Model call: ${l.promptTokens} prompt, ${l.completionTokens} completion tokens, ${sec(l.latencyMs)} s${l.downgraded ? ", downgraded: " + esc(l.downgraded) : ""}` : "No model call: no span on the page mentions this topic."}</div></div>`).join("");
+});
 
 $("f").addEventListener("submit", async (e) => {
   e.preventDefault();

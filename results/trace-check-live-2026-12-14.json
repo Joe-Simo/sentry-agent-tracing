@@ -1,0 +1,18 @@
+{
+ "judge": "openrouter/nvidia/nemotron-3.5-lightning:free",
+ "modelCalls": 1,
+ "envelopes": [
+  {
+   "status": 200,
+   "items": [
+    "span"
+   ]
+  },
+  {
+   "status": 200,
+   "items": [
+    "span"
+   ]
+  }
+ ]
+}
