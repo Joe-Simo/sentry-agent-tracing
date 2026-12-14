@@ -88,33 +88,43 @@ For a delivery check, `npm run trace-check` prints the HTTP status Sentry's inge
 
 ## Traces and Screenshots
 
-![SCREENSHOT 1: Explore Agents Traces list with invoke_agent Rulecheck traces](SCREENSHOT_1_URL)
+All screenshots are from the Sentry UI for project `rulecheck-agent`, taken on Dec 14, 2026.
 
-Look at the `invoke_agent Rulecheck` traces in Explore > Agents > Traces.
+![Explore, Agents, Traces tab: list of invoke_agent Rulecheck traces](https://raw.githubusercontent.com/Joe-Simo/sentry-agent-tracing/main/docs/screenshots/01-traces-list-bench.png)
 
-![SCREENSHOT 2: trace waterfall of one agent run](SCREENSHOT_2_URL)
+*1. Explore, Agents, Traces tab. The project filter is `rulecheck-agent` and the environment filter is "All Envs", so this list mixes the bench, development and production traces. It shows 71 agent runs and 132 tool calls over 24 hours. The visible rows are Rulecheck traces with root durations from 6.36 s to 4.22 min, LLM call and tool call counts, total tokens (0 to 22K) and total cost of $0. The first row shows 4 errors.*
 
-Look at the full agent run and its tool and model spans.
+![Waterfall of one Rulecheck agent run, 5.86 min, 131 spans](https://raw.githubusercontent.com/Joe-Simo/sentry-agent-tracing/main/docs/screenshots/02-trace-waterfall-evidence.png)
 
-![SCREENSHOT 3: generate_content span details](SCREENSHOT_3_URL)
+*2. Waterfall of one agent run, trace `60d819327d32`, root duration 5.86 min, 131 spans. The root is `invoke_agent Rulecheck`. Under it, each judged line is a nested `invoke_agent` span holding a `generate_content nvidia/nemotron-3.5-lightning:free` span and a `POST https://openrouter.ai` span. The nine model calls in this run take 12.87 s, 1.09 m, 25.08 s, 1.01 m, 29.50 s, 32.22 s, 35.16 s, 13.83 s and 1.28 m. No `find_evidence` span appears between them, and the call durations match the full-page run on the contest rules page in the bench file (13, 66, 25, 60, 30, 32, 35, 14 and 77 s), so this is a full-page run, not an evidence run. A second `invoke_agent Rulecheck` starts at the bottom of the view.*
 
-Look at the model, input tokens, and output tokens on the span.
+![Details of a generate_content span: model, tokens, input](https://raw.githubusercontent.com/Joe-Simo/sentry-agent-tracing/main/docs/screenshots/03-generate-content-nemotron-tokens.png)
 
-![SCREENSHOT 4: find_evidence execute_tool span](SCREENSHOT_4_URL)
+*3. The same trace with the second `generate_content` span open (1.09 m, slower than average). The panel shows the model `nvidia/nemotron-3.5-lightning:free`, "Tokens 1.2K in + 6.2K out = 7.5K total", and the system and user input. Sentry rounds the token counts here. The bench file (`results/bench-live-2026-12-14.json`) has the exact provider-reported counts: for line 2 of the full-page run on the contest rules page, 1,212 input and 6,290 output tokens.*
 
-Look at the tool arguments and result.
+![execute_tool find_evidence span, Input tab](https://raw.githubusercontent.com/Joe-Simo/sentry-agent-tracing/main/docs/screenshots/04a-find-evidence-input.png)
 
-![SCREENSHOT 5: Agents LLM Calls tab](SCREENSHOT_5_URL)
+*4a. An `execute_tool find_evidence` span (0.80 ms) with the Input tab open: `{"key": "payment", "line": 1}`. The panel also shows agent name Rulecheck, tool name `find_evidence` and a result size of 9 B.*
 
-Compare token usage and duration across LLM calls.
+![execute_tool find_evidence span, Output tab](https://raw.githubusercontent.com/Joe-Simo/sentry-agent-tracing/main/docs/screenshots/04b-find-evidence-output.png)
 
-![SCREENSHOT 6: errored generate_content span](SCREENSHOT_6_URL)
+*4b. The same span with the Output tab open: an array of 3 items, `[9, 10, 33]`, the indexes of the page spans it picked for line 1.*
 
-Look at the rate-limit error in the development environment.
+![Explore, Agents, LLM Calls tab, environment bench](https://raw.githubusercontent.com/Joe-Simo/sentry-agent-tracing/main/docs/screenshots/05-llm-calls-bench.png)
+
+*5. Explore, Agents, LLM Calls tab, filtered to `environment: is bench`. The rows list model calls with the model names `nvidia/nemotron-3.5-lightning:free` and `fake-judge-v1`, and the output messages of some calls. The `gen_ai.usage.total_tokens` column shows "(no value)" on every visible row, so this view does not show token counts. The token numbers in this post come from the bench file.*
+
+![Errored generate_content span for google/gemma-4-26b-a4b-it:free](https://raw.githubusercontent.com/Joe-Simo/sentry-agent-tracing/main/docs/screenshots/06-errored-gemma-rate-limited.png)
+
+*6. A trace in the `development` environment with a failed `generate_content` span for `google/gemma-4-26b-a4b-it:free` (153.80 ms). The panel shows the error `AI_APICallError`: "google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream". The trace has 7 spans.*
 
 ## Bonus
 
 Conversations group each run using its conversation ID, including the named bench conversations. The development traces show the three rate-limited models that exposed the need to handle failed calls. The token measurements also show where the run spent work: completion tokens were 9.1 times prompt tokens in the evidence runs, and the `low` reasoning-effort setting did not show a saving.
+
+![Explore, Agents, Conversations tab, environment bench](https://raw.githubusercontent.com/Joe-Simo/sentry-agent-tracing/main/docs/screenshots/07-conversations-evidence-vs-full-page.png)
+
+*7. Explore, Agents, Conversations tab, filtered to `environment: is bench`. Each conversation is one checklist line of one run, tagged with its conversation ID. Visible IDs include `bench-dev-sentry-challenge.html-evidence`, `bench-dev-sentry-rules.html-evidence`, `bench-dev-sentry-challenge.html-full-page`, `bench-dev-sentry-rules.html-full-page` and `reasoning-low`. The first row shows 4 errors.*
 
 ## What this does not claim
 

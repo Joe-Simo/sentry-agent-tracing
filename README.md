@@ -92,6 +92,21 @@ Vitest runs against five rules pages saved as fixtures (see `test/fixtures/SOURC
 - **Fail-closed catches.** In the full-page run on the challenge page, one answer came back without a quote and was downgraded to UNSURE (`missing_quote`).
 - **A trace quirk.** The AI SDK integration adds its own `invoke_agent` span inside ours, so one agent run shows more than one `invoke_agent` span.
 
+## Screenshots
+
+Sentry UI screenshots are in `docs/screenshots/`. They are also used in `post/devpost.md`, which describes what each one shows.
+
+| File | View |
+| --- | --- |
+| [01-traces-list-bench.png](docs/screenshots/01-traces-list-bench.png) | Explore, Agents, Traces tab (environment filter "All Envs") |
+| [02-trace-waterfall-evidence.png](docs/screenshots/02-trace-waterfall-evidence.png) | Waterfall of one full-page run, 5.86 min, 131 spans |
+| [03-generate-content-nemotron-tokens.png](docs/screenshots/03-generate-content-nemotron-tokens.png) | A `generate_content` span with model and rounded token counts |
+| [04a-find-evidence-input.png](docs/screenshots/04a-find-evidence-input.png) | A `find_evidence` tool span, Input tab |
+| [04b-find-evidence-output.png](docs/screenshots/04b-find-evidence-output.png) | The same tool span, Output tab |
+| [05-llm-calls-bench.png](docs/screenshots/05-llm-calls-bench.png) | Explore, Agents, LLM Calls tab, environment bench |
+| [06-errored-gemma-rate-limited.png](docs/screenshots/06-errored-gemma-rate-limited.png) | A rate-limited `generate_content` span, environment development |
+| [07-conversations-evidence-vs-full-page.png](docs/screenshots/07-conversations-evidence-vs-full-page.png) | Explore, Agents, Conversations tab, environment bench |
+
 ## What it does not claim
 
 - It does not replace reading the rules. It helps a person or a bot find the lines that matter, and it fails closed.
