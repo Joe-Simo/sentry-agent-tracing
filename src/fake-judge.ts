@@ -3,6 +3,7 @@
  * It is a keyword matcher, not a judge: it only shows the pipeline, the traces
  * and the fail-closed rules working without a network or an API key.
  */
+import { splitSpans } from "./extract.js";
 import { FakeLlm, type LlmRequest } from "./llm.js";
 
 const RULES: Record<number, { fail: RegExp[]; pass: RegExp[] }> = {
@@ -26,13 +27,15 @@ const RULES: Record<number, { fail: RegExp[]; pass: RegExp[] }> = {
 interface Payload {
   line: number;
   candidates?: { n: number; text: string }[];
+  page?: string;
 }
 
 export function fakeJudgeReply(request: LlmRequest): string {
   const marker = request.prompt.indexOf("INPUT:");
   const payload = JSON.parse(request.prompt.slice(marker + "INPUT:".length)) as Payload;
   const rules = RULES[payload.line] ?? { fail: [], pass: [] };
-  const candidates = payload.candidates ?? [];
+  // full-page strategy: scan every sentence of the page with the same keyword rules.
+  const candidates = payload.candidates ?? (payload.page ? splitSpans(payload.page).map((text, i) => ({ n: i + 1, text })) : []);
   for (const c of candidates) {
     const m = rules.fail.map((r) => r.exec(c.text)).find(Boolean);
     if (m) return JSON.stringify({ verdict: "FAIL", quote: c.text, reason: `Matched "${m[0]}".` });

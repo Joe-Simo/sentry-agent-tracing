@@ -1,0 +1,1475 @@
+{
+  "generatedAt": "2026-12-14T14:38:48.471Z",
+  "judge": {
+    "provider": "fake",
+    "model": "fake-judge-v1",
+    "fake": true,
+    "tokensEstimated": true,
+    "note": "FAKE JUDGE: a deterministic keyword matcher, not a model. Token counts are estimates (characters / 4) of the prompt that would be sent. Latency is local compute only, not model latency. Verdict agreement here only shows that both strategies surface the same keyword lines; it says nothing about model quality."
+  },
+  "fixtures": [
+    {
+      "name": "dev-sentry-rules.html",
+      "source": "https://dev.to/page/sentry-2026-12-02-contest-rules",
+      "pageChars": 4287,
+      "runs": {
+        "full-page": {
+          "strategy": "full-page",
+          "overall": "UNSURE",
+          "modelCalls": 9,
+          "promptTokens": 11506,
+          "completionTokens": 179,
+          "promptChars": 46009,
+          "judgeLatencyMs": 2.71,
+          "wallMs": 8.58,
+          "lines": [
+            {
+              "id": 1,
+              "key": "payment",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 1264,
+              "completionTokens": 20,
+              "promptChars": 5053,
+              "latencyMs": 0.76,
+              "downgraded": null
+            },
+            {
+              "id": 2,
+              "key": "kyc",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 1266,
+              "completionTokens": 17,
+              "promptChars": 5064,
+              "latencyMs": 0.37,
+              "downgraded": null
+            },
+            {
+              "id": 3,
+              "key": "face-voice",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 1294,
+              "completionTokens": 40,
+              "promptChars": 5176,
+              "latencyMs": 0.31,
+              "downgraded": null
+            },
+            {
+              "id": 4,
+              "key": "live",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 1280,
+              "completionTokens": 17,
+              "promptChars": 5120,
+              "latencyMs": 0.28,
+              "downgraded": null
+            },
+            {
+              "id": 5,
+              "key": "team-matching",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 1260,
+              "completionTokens": 17,
+              "promptChars": 5037,
+              "latencyMs": 0.23,
+              "downgraded": null
+            },
+            {
+              "id": 6,
+              "key": "accounts",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 1328,
+              "completionTokens": 17,
+              "promptChars": 5310,
+              "latencyMs": 0.21,
+              "downgraded": null
+            },
+            {
+              "id": 7,
+              "key": "keys",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 1267,
+              "completionTokens": 17,
+              "promptChars": 5067,
+              "latencyMs": 0.16,
+              "downgraded": null
+            },
+            {
+              "id": 8,
+              "key": "tax",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 1273,
+              "completionTokens": 17,
+              "promptChars": 5089,
+              "latencyMs": 0.24,
+              "downgraded": null
+            },
+            {
+              "id": 9,
+              "key": "other",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 1274,
+              "completionTokens": 17,
+              "promptChars": 5093,
+              "latencyMs": 0.15,
+              "downgraded": null
+            }
+          ]
+        },
+        "evidence": {
+          "strategy": "evidence",
+          "overall": "UNSURE",
+          "modelCalls": 8,
+          "promptTokens": 2076,
+          "completionTokens": 162,
+          "promptChars": 8293,
+          "judgeLatencyMs": 0.6,
+          "wallMs": 5.05,
+          "lines": [
+            {
+              "id": 1,
+              "key": "payment",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 242,
+              "completionTokens": 20,
+              "promptChars": 966,
+              "latencyMs": 0.13,
+              "downgraded": null
+            },
+            {
+              "id": 2,
+              "key": "kyc",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 212,
+              "completionTokens": 17,
+              "promptChars": 848,
+              "latencyMs": 0.07,
+              "downgraded": null
+            },
+            {
+              "id": 3,
+              "key": "face-voice",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 263,
+              "completionTokens": 40,
+              "promptChars": 1049,
+              "latencyMs": 0.08,
+              "downgraded": null
+            },
+            {
+              "id": 4,
+              "key": "live",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 220,
+              "completionTokens": 17,
+              "promptChars": 879,
+              "latencyMs": 0.07,
+              "downgraded": null
+            },
+            {
+              "id": 5,
+              "key": "team-matching",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 312,
+              "completionTokens": 17,
+              "promptChars": 1247,
+              "latencyMs": 0.07,
+              "downgraded": null
+            },
+            {
+              "id": 6,
+              "key": "accounts",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 262,
+              "completionTokens": 17,
+              "promptChars": 1047,
+              "latencyMs": 0.05,
+              "downgraded": null
+            },
+            {
+              "id": 7,
+              "key": "keys",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 206,
+              "completionTokens": 17,
+              "promptChars": 824,
+              "latencyMs": 0.06,
+              "downgraded": null
+            },
+            {
+              "id": 8,
+              "key": "tax",
+              "verdict": "UNSURE",
+              "modelCalled": false,
+              "promptTokens": 0,
+              "completionTokens": 0,
+              "promptChars": 0,
+              "latencyMs": 0,
+              "downgraded": "no_evidence"
+            },
+            {
+              "id": 9,
+              "key": "other",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 359,
+              "completionTokens": 17,
+              "promptChars": 1433,
+              "latencyMs": 0.07,
+              "downgraded": null
+            }
+          ]
+        }
+      },
+      "agreement": {
+        "agree": 9,
+        "total": 9,
+        "lines": [
+          {
+            "id": 1,
+            "fullPage": "PASS",
+            "evidence": "PASS",
+            "agree": true
+          },
+          {
+            "id": 2,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 3,
+            "fullPage": "PASS",
+            "evidence": "PASS",
+            "agree": true
+          },
+          {
+            "id": 4,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 5,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 6,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 7,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 8,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 9,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "dev-sentry-challenge.html",
+      "source": "https://dev.to/challenges/sentry-2026-12-02",
+      "pageChars": 7919,
+      "runs": {
+        "full-page": {
+          "strategy": "full-page",
+          "overall": "UNSURE",
+          "modelCalls": 9,
+          "promptTokens": 19948,
+          "completionTokens": 161,
+          "promptChars": 79777,
+          "judgeLatencyMs": 2.55,
+          "wallMs": 4.53,
+          "lines": [
+            {
+              "id": 1,
+              "key": "payment",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 2202,
+              "completionTokens": 25,
+              "promptChars": 8805,
+              "latencyMs": 0.44,
+              "downgraded": null
+            },
+            {
+              "id": 2,
+              "key": "kyc",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 2204,
+              "completionTokens": 17,
+              "promptChars": 8816,
+              "latencyMs": 0.3,
+              "downgraded": null
+            },
+            {
+              "id": 3,
+              "key": "face-voice",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 2232,
+              "completionTokens": 17,
+              "promptChars": 8928,
+              "latencyMs": 0.33,
+              "downgraded": null
+            },
+            {
+              "id": 4,
+              "key": "live",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 2218,
+              "completionTokens": 17,
+              "promptChars": 8872,
+              "latencyMs": 0.27,
+              "downgraded": null
+            },
+            {
+              "id": 5,
+              "key": "team-matching",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 2198,
+              "completionTokens": 17,
+              "promptChars": 8789,
+              "latencyMs": 0.24,
+              "downgraded": null
+            },
+            {
+              "id": 6,
+              "key": "accounts",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 2266,
+              "completionTokens": 17,
+              "promptChars": 9062,
+              "latencyMs": 0.26,
+              "downgraded": null
+            },
+            {
+              "id": 7,
+              "key": "keys",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 2205,
+              "completionTokens": 17,
+              "promptChars": 8819,
+              "latencyMs": 0.23,
+              "downgraded": null
+            },
+            {
+              "id": 8,
+              "key": "tax",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 2211,
+              "completionTokens": 17,
+              "promptChars": 8841,
+              "latencyMs": 0.25,
+              "downgraded": null
+            },
+            {
+              "id": 9,
+              "key": "other",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 2212,
+              "completionTokens": 17,
+              "promptChars": 8845,
+              "latencyMs": 0.23,
+              "downgraded": null
+            }
+          ]
+        },
+        "evidence": {
+          "strategy": "evidence",
+          "overall": "UNSURE",
+          "modelCalls": 9,
+          "promptTokens": 2466,
+          "completionTokens": 161,
+          "promptChars": 9846,
+          "judgeLatencyMs": 0.47,
+          "wallMs": 4.54,
+          "lines": [
+            {
+              "id": 1,
+              "key": "payment",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 275,
+              "completionTokens": 25,
+              "promptChars": 1097,
+              "latencyMs": 0.07,
+              "downgraded": null
+            },
+            {
+              "id": 2,
+              "key": "kyc",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 260,
+              "completionTokens": 17,
+              "promptChars": 1037,
+              "latencyMs": 0.05,
+              "downgraded": null
+            },
+            {
+              "id": 3,
+              "key": "face-voice",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 213,
+              "completionTokens": 17,
+              "promptChars": 851,
+              "latencyMs": 0.04,
+              "downgraded": null
+            },
+            {
+              "id": 4,
+              "key": "live",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 200,
+              "completionTokens": 17,
+              "promptChars": 799,
+              "latencyMs": 0.04,
+              "downgraded": null
+            },
+            {
+              "id": 5,
+              "key": "team-matching",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 316,
+              "completionTokens": 17,
+              "promptChars": 1263,
+              "latencyMs": 0.06,
+              "downgraded": null
+            },
+            {
+              "id": 6,
+              "key": "accounts",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 298,
+              "completionTokens": 17,
+              "promptChars": 1189,
+              "latencyMs": 0.05,
+              "downgraded": null
+            },
+            {
+              "id": 7,
+              "key": "keys",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 263,
+              "completionTokens": 17,
+              "promptChars": 1051,
+              "latencyMs": 0.07,
+              "downgraded": null
+            },
+            {
+              "id": 8,
+              "key": "tax",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 266,
+              "completionTokens": 17,
+              "promptChars": 1062,
+              "latencyMs": 0.05,
+              "downgraded": null
+            },
+            {
+              "id": 9,
+              "key": "other",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 375,
+              "completionTokens": 17,
+              "promptChars": 1497,
+              "latencyMs": 0.04,
+              "downgraded": null
+            }
+          ]
+        }
+      },
+      "agreement": {
+        "agree": 9,
+        "total": 9,
+        "lines": [
+          {
+            "id": 1,
+            "fullPage": "PASS",
+            "evidence": "PASS",
+            "agree": true
+          },
+          {
+            "id": 2,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 3,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 4,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 5,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 6,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 7,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 8,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 9,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "qloo-devpost-rules.html",
+      "source": "https://qloo.devpost.com/rules",
+      "pageChars": 30107,
+      "runs": {
+        "full-page": {
+          "strategy": "full-page",
+          "overall": "UNSURE",
+          "modelCalls": 9,
+          "promptTokens": 70135,
+          "completionTokens": 170,
+          "promptChars": 280522,
+          "judgeLatencyMs": 2.21,
+          "wallMs": 9.86,
+          "lines": [
+            {
+              "id": 1,
+              "key": "payment",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 7778,
+              "completionTokens": 34,
+              "promptChars": 31110,
+              "latencyMs": 0.34,
+              "downgraded": null
+            },
+            {
+              "id": 2,
+              "key": "kyc",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 7781,
+              "completionTokens": 17,
+              "promptChars": 31121,
+              "latencyMs": 0.32,
+              "downgraded": null
+            },
+            {
+              "id": 3,
+              "key": "face-voice",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 7809,
+              "completionTokens": 17,
+              "promptChars": 31233,
+              "latencyMs": 0.28,
+              "downgraded": null
+            },
+            {
+              "id": 4,
+              "key": "live",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 7795,
+              "completionTokens": 17,
+              "promptChars": 31177,
+              "latencyMs": 0.27,
+              "downgraded": null
+            },
+            {
+              "id": 5,
+              "key": "team-matching",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 7774,
+              "completionTokens": 17,
+              "promptChars": 31094,
+              "latencyMs": 0.21,
+              "downgraded": null
+            },
+            {
+              "id": 6,
+              "key": "accounts",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 7842,
+              "completionTokens": 17,
+              "promptChars": 31367,
+              "latencyMs": 0.21,
+              "downgraded": null
+            },
+            {
+              "id": 7,
+              "key": "keys",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 7781,
+              "completionTokens": 17,
+              "promptChars": 31124,
+              "latencyMs": 0.18,
+              "downgraded": null
+            },
+            {
+              "id": 8,
+              "key": "tax",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 7787,
+              "completionTokens": 17,
+              "promptChars": 31146,
+              "latencyMs": 0.21,
+              "downgraded": null
+            },
+            {
+              "id": 9,
+              "key": "other",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 7788,
+              "completionTokens": 17,
+              "promptChars": 31150,
+              "latencyMs": 0.19,
+              "downgraded": null
+            }
+          ]
+        },
+        "evidence": {
+          "strategy": "evidence",
+          "overall": "UNSURE",
+          "modelCalls": 9,
+          "promptTokens": 3868,
+          "completionTokens": 170,
+          "promptChars": 15456,
+          "judgeLatencyMs": 0.42,
+          "wallMs": 6.6,
+          "lines": [
+            {
+              "id": 1,
+              "key": "payment",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 247,
+              "completionTokens": 34,
+              "promptChars": 987,
+              "latencyMs": 0.07,
+              "downgraded": null
+            },
+            {
+              "id": 2,
+              "key": "kyc",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 224,
+              "completionTokens": 17,
+              "promptChars": 893,
+              "latencyMs": 0.05,
+              "downgraded": null
+            },
+            {
+              "id": 3,
+              "key": "face-voice",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 505,
+              "completionTokens": 17,
+              "promptChars": 2019,
+              "latencyMs": 0.05,
+              "downgraded": null
+            },
+            {
+              "id": 4,
+              "key": "live",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 289,
+              "completionTokens": 17,
+              "promptChars": 1153,
+              "latencyMs": 0.04,
+              "downgraded": null
+            },
+            {
+              "id": 5,
+              "key": "team-matching",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 477,
+              "completionTokens": 17,
+              "promptChars": 1907,
+              "latencyMs": 0.04,
+              "downgraded": null
+            },
+            {
+              "id": 6,
+              "key": "accounts",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 591,
+              "completionTokens": 17,
+              "promptChars": 2362,
+              "latencyMs": 0.06,
+              "downgraded": null
+            },
+            {
+              "id": 7,
+              "key": "keys",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 495,
+              "completionTokens": 17,
+              "promptChars": 1979,
+              "latencyMs": 0.04,
+              "downgraded": null
+            },
+            {
+              "id": 8,
+              "key": "tax",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 567,
+              "completionTokens": 17,
+              "promptChars": 2267,
+              "latencyMs": 0.04,
+              "downgraded": null
+            },
+            {
+              "id": 9,
+              "key": "other",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 473,
+              "completionTokens": 17,
+              "promptChars": 1889,
+              "latencyMs": 0.03,
+              "downgraded": null
+            }
+          ]
+        }
+      },
+      "agreement": {
+        "agree": 9,
+        "total": 9,
+        "lines": [
+          {
+            "id": 1,
+            "fullPage": "PASS",
+            "evidence": "PASS",
+            "agree": true
+          },
+          {
+            "id": 2,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 3,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 4,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 5,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 6,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 7,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 8,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 9,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "kiroween-devpost-rules.html",
+      "source": "https://kiroween.devpost.com/rules",
+      "pageChars": 46944,
+      "runs": {
+        "full-page": {
+          "strategy": "full-page",
+          "overall": "FAIL",
+          "modelCalls": 9,
+          "promptTokens": 108512,
+          "completionTokens": 216,
+          "promptChars": 434035,
+          "judgeLatencyMs": 6.57,
+          "wallMs": 15.55,
+          "lines": [
+            {
+              "id": 1,
+              "key": "payment",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 12042,
+              "completionTokens": 34,
+              "promptChars": 48167,
+              "latencyMs": 0.49,
+              "downgraded": null
+            },
+            {
+              "id": 2,
+              "key": "kyc",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 12045,
+              "completionTokens": 17,
+              "promptChars": 48178,
+              "latencyMs": 0.42,
+              "downgraded": null
+            },
+            {
+              "id": 3,
+              "key": "face-voice",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 12073,
+              "completionTokens": 17,
+              "promptChars": 48290,
+              "latencyMs": 0.55,
+              "downgraded": null
+            },
+            {
+              "id": 4,
+              "key": "live",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 12059,
+              "completionTokens": 17,
+              "promptChars": 48234,
+              "latencyMs": 0.85,
+              "downgraded": null
+            },
+            {
+              "id": 5,
+              "key": "team-matching",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 12038,
+              "completionTokens": 17,
+              "promptChars": 48151,
+              "latencyMs": 0.79,
+              "downgraded": null
+            },
+            {
+              "id": 6,
+              "key": "accounts",
+              "verdict": "FAIL",
+              "modelCalled": true,
+              "promptTokens": 12106,
+              "completionTokens": 63,
+              "promptChars": 48424,
+              "latencyMs": 0.78,
+              "downgraded": null
+            },
+            {
+              "id": 7,
+              "key": "keys",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 12046,
+              "completionTokens": 17,
+              "promptChars": 48181,
+              "latencyMs": 0.93,
+              "downgraded": null
+            },
+            {
+              "id": 8,
+              "key": "tax",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 12051,
+              "completionTokens": 17,
+              "promptChars": 48203,
+              "latencyMs": 0.94,
+              "downgraded": null
+            },
+            {
+              "id": 9,
+              "key": "other",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 12052,
+              "completionTokens": 17,
+              "promptChars": 48207,
+              "latencyMs": 0.82,
+              "downgraded": null
+            }
+          ]
+        },
+        "evidence": {
+          "strategy": "evidence",
+          "overall": "FAIL",
+          "modelCalls": 9,
+          "promptTokens": 3983,
+          "completionTokens": 216,
+          "promptChars": 15919,
+          "judgeLatencyMs": 0.6,
+          "wallMs": 14.27,
+          "lines": [
+            {
+              "id": 1,
+              "key": "payment",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 247,
+              "completionTokens": 34,
+              "promptChars": 987,
+              "latencyMs": 0.09,
+              "downgraded": null
+            },
+            {
+              "id": 2,
+              "key": "kyc",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 390,
+              "completionTokens": 17,
+              "promptChars": 1557,
+              "latencyMs": 0.06,
+              "downgraded": null
+            },
+            {
+              "id": 3,
+              "key": "face-voice",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 448,
+              "completionTokens": 17,
+              "promptChars": 1792,
+              "latencyMs": 0.06,
+              "downgraded": null
+            },
+            {
+              "id": 4,
+              "key": "live",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 398,
+              "completionTokens": 17,
+              "promptChars": 1589,
+              "latencyMs": 0.08,
+              "downgraded": null
+            },
+            {
+              "id": 5,
+              "key": "team-matching",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 445,
+              "completionTokens": 17,
+              "promptChars": 1780,
+              "latencyMs": 0.04,
+              "downgraded": null
+            },
+            {
+              "id": 6,
+              "key": "accounts",
+              "verdict": "FAIL",
+              "modelCalled": true,
+              "promptTokens": 567,
+              "completionTokens": 63,
+              "promptChars": 2268,
+              "latencyMs": 0.1,
+              "downgraded": null
+            },
+            {
+              "id": 7,
+              "key": "keys",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 456,
+              "completionTokens": 17,
+              "promptChars": 1821,
+              "latencyMs": 0.06,
+              "downgraded": null
+            },
+            {
+              "id": 8,
+              "key": "tax",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 563,
+              "completionTokens": 17,
+              "promptChars": 2251,
+              "latencyMs": 0.05,
+              "downgraded": null
+            },
+            {
+              "id": 9,
+              "key": "other",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 469,
+              "completionTokens": 17,
+              "promptChars": 1874,
+              "latencyMs": 0.06,
+              "downgraded": null
+            }
+          ]
+        }
+      },
+      "agreement": {
+        "agree": 9,
+        "total": 9,
+        "lines": [
+          {
+            "id": 1,
+            "fullPage": "PASS",
+            "evidence": "PASS",
+            "agree": true
+          },
+          {
+            "id": 2,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 3,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 4,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 5,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 6,
+            "fullPage": "FAIL",
+            "evidence": "FAIL",
+            "agree": true
+          },
+          {
+            "id": 7,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 8,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 9,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "learn-ai-basics-devpost-rules.html",
+      "source": "https://learn-ai-basics.devpost.com/rules",
+      "pageChars": 31693,
+      "runs": {
+        "full-page": {
+          "strategy": "full-page",
+          "overall": "UNSURE",
+          "modelCalls": 9,
+          "promptTokens": 73780,
+          "completionTokens": 170,
+          "promptChars": 295102,
+          "judgeLatencyMs": 3.54,
+          "wallMs": 9.98,
+          "lines": [
+            {
+              "id": 1,
+              "key": "payment",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 8183,
+              "completionTokens": 34,
+              "promptChars": 32730,
+              "latencyMs": 0.54,
+              "downgraded": null
+            },
+            {
+              "id": 2,
+              "key": "kyc",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 8186,
+              "completionTokens": 17,
+              "promptChars": 32741,
+              "latencyMs": 0.48,
+              "downgraded": null
+            },
+            {
+              "id": 3,
+              "key": "face-voice",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 8214,
+              "completionTokens": 17,
+              "promptChars": 32853,
+              "latencyMs": 0.48,
+              "downgraded": null
+            },
+            {
+              "id": 4,
+              "key": "live",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 8200,
+              "completionTokens": 17,
+              "promptChars": 32797,
+              "latencyMs": 0.34,
+              "downgraded": null
+            },
+            {
+              "id": 5,
+              "key": "team-matching",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 8179,
+              "completionTokens": 17,
+              "promptChars": 32714,
+              "latencyMs": 0.43,
+              "downgraded": null
+            },
+            {
+              "id": 6,
+              "key": "accounts",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 8247,
+              "completionTokens": 17,
+              "promptChars": 32987,
+              "latencyMs": 0.42,
+              "downgraded": null
+            },
+            {
+              "id": 7,
+              "key": "keys",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 8186,
+              "completionTokens": 17,
+              "promptChars": 32744,
+              "latencyMs": 0.31,
+              "downgraded": null
+            },
+            {
+              "id": 8,
+              "key": "tax",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 8192,
+              "completionTokens": 17,
+              "promptChars": 32766,
+              "latencyMs": 0.31,
+              "downgraded": null
+            },
+            {
+              "id": 9,
+              "key": "other",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 8193,
+              "completionTokens": 17,
+              "promptChars": 32770,
+              "latencyMs": 0.23,
+              "downgraded": null
+            }
+          ]
+        },
+        "evidence": {
+          "strategy": "evidence",
+          "overall": "UNSURE",
+          "modelCalls": 9,
+          "promptTokens": 3822,
+          "completionTokens": 170,
+          "promptChars": 15276,
+          "judgeLatencyMs": 0.37,
+          "wallMs": 6.27,
+          "lines": [
+            {
+              "id": 1,
+              "key": "payment",
+              "verdict": "PASS",
+              "modelCalled": true,
+              "promptTokens": 247,
+              "completionTokens": 34,
+              "promptChars": 987,
+              "latencyMs": 0.07,
+              "downgraded": null
+            },
+            {
+              "id": 2,
+              "key": "kyc",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 224,
+              "completionTokens": 17,
+              "promptChars": 893,
+              "latencyMs": 0.04,
+              "downgraded": null
+            },
+            {
+              "id": 3,
+              "key": "face-voice",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 469,
+              "completionTokens": 17,
+              "promptChars": 1875,
+              "latencyMs": 0.04,
+              "downgraded": null
+            },
+            {
+              "id": 4,
+              "key": "live",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 331,
+              "completionTokens": 17,
+              "promptChars": 1324,
+              "latencyMs": 0.05,
+              "downgraded": null
+            },
+            {
+              "id": 5,
+              "key": "team-matching",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 477,
+              "completionTokens": 17,
+              "promptChars": 1907,
+              "latencyMs": 0.04,
+              "downgraded": null
+            },
+            {
+              "id": 6,
+              "key": "accounts",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 537,
+              "completionTokens": 17,
+              "promptChars": 2148,
+              "latencyMs": 0.04,
+              "downgraded": null
+            },
+            {
+              "id": 7,
+              "key": "keys",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 491,
+              "completionTokens": 17,
+              "promptChars": 1962,
+              "latencyMs": 0.03,
+              "downgraded": null
+            },
+            {
+              "id": 8,
+              "key": "tax",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 567,
+              "completionTokens": 17,
+              "promptChars": 2267,
+              "latencyMs": 0.03,
+              "downgraded": null
+            },
+            {
+              "id": 9,
+              "key": "other",
+              "verdict": "UNSURE",
+              "modelCalled": true,
+              "promptTokens": 479,
+              "completionTokens": 17,
+              "promptChars": 1913,
+              "latencyMs": 0.03,
+              "downgraded": null
+            }
+          ]
+        }
+      },
+      "agreement": {
+        "agree": 9,
+        "total": 9,
+        "lines": [
+          {
+            "id": 1,
+            "fullPage": "PASS",
+            "evidence": "PASS",
+            "agree": true
+          },
+          {
+            "id": 2,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 3,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 4,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 5,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 6,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 7,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 8,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          },
+          {
+            "id": 9,
+            "fullPage": "UNSURE",
+            "evidence": "UNSURE",
+            "agree": true
+          }
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "full-page": {
+      "modelCalls": 45,
+      "promptTokens": 283881,
+      "completionTokens": 896,
+      "promptChars": 1135445,
+      "judgeLatencyMs": 17.58
+    },
+    "evidence": {
+      "modelCalls": 44,
+      "promptTokens": 16215,
+      "completionTokens": 879,
+      "promptChars": 64790,
+      "judgeLatencyMs": 2.46
+    },
+    "agree": 45,
+    "total": 45
+  }
+}

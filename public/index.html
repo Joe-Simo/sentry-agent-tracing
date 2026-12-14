@@ -3,30 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rulecheck</title>
+<title>Rulecheck: hackathon rules, checked with quotes</title>
+<meta name="description" content="Paste a hackathon rules URL or pick a saved page. Rulecheck answers a 9-line eligibility checklist and quotes the page for every answer.">
 <style>
-  body { font: 16px/1.5 system-ui, sans-serif; max-width: 760px; margin: 3rem auto; padding: 0 1rem; color: #1d1d1f; }
-  form { display: flex; gap: .5rem; } input { flex: 1; padding: .6rem; font: inherit; } button { padding: .6rem 1rem; font: inherit; }
-  .line { border-top: 1px solid #ddd; padding: .75rem 0; } .v { font-weight: 600; } .PASS { color: #1a7f37; } .FAIL { color: #cf222e; } .UNSURE { color: #9a6700; }
-  blockquote { margin: .25rem 0 0; padding-left: .75rem; border-left: 3px solid #ccc; color: #444; }
+  :root { --ink: #1d1d1f; --muted: #6e6e73; --line: #e5e5ea; --pass: #1a7f37; --fail: #cf222e; --unsure: #9a6700; }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; max-width: 780px; margin: 3rem auto; padding: 0 1.25rem; color: var(--ink); }
+  h1 { font-size: 2rem; margin: 0 0 .25rem; letter-spacing: -0.02em; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; }
+  fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin: 0 0 1rem; }
+  legend { padding: 0 .4rem; font-weight: 600; }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; }
+  input, select, button { font: inherit; padding: .6rem .75rem; border-radius: 8px; border: 1px solid #c7c7cc; }
+  input, select { flex: 1 1 280px; min-width: 0; }
+  button { background: var(--ink); color: #fff; border-color: var(--ink); cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .banner { border-radius: 10px; padding: .6rem .8rem; margin: 1rem 0; font-size: .95rem; }
+  .banner.fake { background: #fff8e5; border: 1px solid #f0d78c; }
+  .banner.real { background: #eef6ff; border: 1px solid #b6d4fe; }
+  .summary { font-size: 1.05rem; margin: 1rem 0; }
+  .line { border-top: 1px solid var(--line); padding: .9rem 0; }
+  .q { font-weight: 500; }
+  .v { display: inline-block; min-width: 4.8rem; font-weight: 700; font-size: .85rem; letter-spacing: .03em; }
+  .PASS { color: var(--pass); } .FAIL { color: var(--fail); } .UNSURE { color: var(--unsure); }
+  blockquote { margin: .4rem 0 0; padding: .1rem 0 .1rem .8rem; border-left: 3px solid #c7c7cc; color: #3a3a3c; }
+  .noquote { margin: .4rem 0 0; color: var(--muted); font-style: italic; }
+  .why { color: var(--muted); font-size: .92rem; margin-top: .3rem; }
+  .err { color: var(--fail); }
+  footer { margin-top: 2.5rem; color: var(--muted); font-size: .85rem; }
 </style>
 </head>
 <body>
 <h1>Rulecheck</h1>
-<p>Paste a hackathon rules page URL. The agent answers a 9-line eligibility checklist, each answer backed by a quote from the page. Anything the page does not settle is UNSURE.</p>
-<form id="f"><input id="u" type="url" required placeholder="https://..."><button>Check</button></form>
-<p id="s"></p>
+<p class="lede">Give it a hackathon rules page. It answers a 9-line eligibility checklist. Every PASS or FAIL quotes a line from the page. If no line on the page settles a question, the answer is UNSURE.</p>
+
+<form id="f">
+  <fieldset>
+    <legend>Pick a saved rules page</legend>
+    <div class="row"><select id="fx" aria-label="Saved rules page"><option value="">Loading...</option></select><button id="bfx" type="submit" data-mode="fixture">Check saved page</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Or paste a rules URL</legend>
+    <div class="row"><input id="u" type="url" placeholder="https://example.devpost.com/rules" aria-label="Rules page URL"><button id="bu" type="submit" data-mode="url">Check URL</button></div>
+  </fieldset>
+</form>
+
+<div id="judge"></div>
+<p id="s" class="summary" aria-live="polite"></p>
 <div id="out"></div>
+
+<footer>
+  Each run is traced with Sentry Agent Tracing (agent, tool and model spans). This is a helper for reading rules, not legal advice. Source: <a href="https://github.com/Joe-Simo/sentry-agent-tracing">github.com/Joe-Simo/sentry-agent-tracing</a>
+</footer>
+
 <script>
-const f = document.getElementById("f"), out = document.getElementById("out"), s = document.getElementById("s");
-const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-f.addEventListener("submit", async (e) => {
-  e.preventDefault(); out.innerHTML = ""; s.textContent = "Checking...";
-  const res = await fetch("/api/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: document.getElementById("u").value }) });
-  const r = await res.json();
-  if (!res.ok) { s.textContent = r.error || "Error"; return; }
-  s.innerHTML = `Overall: <span class="v ${r.overall}">${r.overall}</span> (${r.usage.llmCalls} model calls, ${r.durationMs} ms)`;
-  out.innerHTML = r.lines.map((l) => `<div class="line"><span class="v ${l.verdict}">${l.verdict}</span> ${l.id}. ${esc(l.question)}${l.quote ? `<blockquote>${esc(l.quote)}</blockquote>` : ""}<div>${esc(l.reason)}</div></div>`).join("");
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+let mode = "fixture";
+for (const b of document.querySelectorAll("button[data-mode]")) b.addEventListener("click", () => { mode = b.dataset.mode; });
+
+fetch("/api/check").then((r) => r.json()).then((d) => {
+  $("fx").innerHTML = d.fixtures.map((f) => `<option value="${esc(f.name)}">${esc(f.label)}</option>`).join("");
+}).catch(() => { $("fx").innerHTML = '<option value="">Could not load saved pages</option>'; });
+
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const payload = mode === "url" ? { url: $("u").value.trim() } : { fixture: $("fx").value };
+  if (mode === "url" && !payload.url) { $("s").innerHTML = '<span class="err">Paste a URL first.</span>'; return; }
+  $("out").innerHTML = ""; $("judge").innerHTML = ""; $("s").textContent = "Checking...";
+  for (const b of document.querySelectorAll("button")) b.disabled = true;
+  try {
+    const res = await fetch("/api/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+    const r = await res.json();
+    if (!res.ok) { $("s").innerHTML = `<span class="err">${esc(r.error || "The check failed.")}</span>`; return; }
+    $("judge").innerHTML = `<div class="banner ${r.judge.fake ? "fake" : "real"}">${esc(r.judge.label)}</div>`;
+    const tok = r.usage.estimated ? "estimated tokens" : "tokens";
+    $("s").innerHTML = `Overall: <span class="v ${r.overall}">${r.overall}</span> &middot; ${esc(r.source)}<br><small>${r.usage.llmCalls} judge calls, ${r.usage.inputTokens} prompt ${tok}, ${r.durationMs} ms</small>`;
+    $("out").innerHTML = r.lines.map((l) => `<div class="line"><div><span class="v ${l.verdict}">${l.verdict}</span> <span class="q">${l.id}. ${esc(l.question)}</span></div>${l.quote ? `<blockquote>"${esc(l.quote)}"</blockquote>` : '<p class="noquote">No quote from the page settles this line.</p>'}<div class="why">${esc(l.reason)}</div></div>`).join("");
+  } catch (err) {
+    $("s").innerHTML = `<span class="err">${esc(err.message || "Network error")}</span>`;
+  } finally {
+    for (const b of document.querySelectorAll("button")) b.disabled = false;
+  }
 });
 </script>
 </body>

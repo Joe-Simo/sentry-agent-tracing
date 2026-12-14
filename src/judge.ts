@@ -74,6 +74,17 @@ export interface LineAnswer {
   /** What the model said before fail-closed checks, for the trace story. */
   modelVerdict: Verdict | null;
   downgraded: string | null;
+  /** Per-line model call metrics. Absent when no model call was made for the line. */
+  call?: LineCall;
+}
+
+export interface LineCall {
+  inputTokens: number;
+  outputTokens: number;
+  /** True when the token counts are estimates (fake judge), not provider-reported. */
+  estimated: boolean;
+  promptChars: number;
+  latencyMs: number;
 }
 
 /**

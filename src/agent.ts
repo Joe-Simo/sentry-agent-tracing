@@ -149,13 +149,21 @@ export async function runRulecheck(options: RulecheckOptions): Promise<Rulecheck
           }
           prompt = buildJudgePrompt({ line, candidates });
         }
+        const callStarted = performance.now();
         const res = await callModel(options.llm, prompt);
+        const call = {
+          inputTokens: res.usage.inputTokens ?? 0,
+          outputTokens: res.usage.outputTokens ?? 0,
+          estimated: res.usage.estimated === true,
+          promptChars: JUDGE_SYSTEM.length + prompt.length,
+          latencyMs: Math.round((performance.now() - callStarted) * 100) / 100,
+        };
         usage.llmCalls += 1;
-        usage.promptChars += JUDGE_SYSTEM.length + prompt.length;
-        usage.inputTokens += res.usage.inputTokens ?? 0;
-        usage.outputTokens += res.usage.outputTokens ?? 0;
-        usage.estimated ||= res.usage.estimated === true;
-        lines.push(settleLine(line, parseJudgeReply(res.text), text));
+        usage.promptChars += call.promptChars;
+        usage.inputTokens += call.inputTokens;
+        usage.outputTokens += call.outputTokens;
+        usage.estimated ||= call.estimated;
+        lines.push({ ...settleLine(line, parseJudgeReply(res.text), text), call });
       }
 
       const overall = overallVerdict(lines);
