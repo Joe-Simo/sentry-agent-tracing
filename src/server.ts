@@ -1,8 +1,9 @@
 /**
  * Minimal local server: GET / serves the page, GET /api/check lists fixtures,
  * POST /api/check runs the agent. Start with `npm run dev` (loads src/instrument.ts first).
- * On Vercel the same handler runs from api/check.ts.
+ * Vercel deploys this file as the app's server entrypoint (zero config).
  */
+import "./instrument.js";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -27,9 +28,13 @@ const server = createServer((req, res) => {
       if (body.length > 64_000) req.destroy();
     });
     req.on("end", () => {
-      void handleCheck(body).then((out) => {
-        res.writeHead(out.status, { "content-type": "application/json" }).end(JSON.stringify(out.body));
-      });
+      handleCheck(body)
+        .then((out) => {
+          res.writeHead(out.status, { "content-type": "application/json" }).end(JSON.stringify(out.body));
+        })
+        .catch(() => {
+          res.writeHead(500, { "content-type": "application/json" }).end(JSON.stringify({ error: "The check failed." }));
+        });
     });
     return;
   }

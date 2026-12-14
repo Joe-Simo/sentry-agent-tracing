@@ -20,7 +20,6 @@ export interface CheckDeps {
   env?: NodeJS.ProcessEnv;
   llm?: LlmClient;
   fetchImpl?: typeof fetch;
-  fixtureRoot?: string;
 }
 
 /** Only public http(s) hosts: no localhost, no private or link-local IP literals. */
@@ -70,7 +69,12 @@ export async function handleCheck(rawBody: string, deps: CheckDeps = {}): Promis
       return { status: 400, body: { error: `Unknown fixture. Pick one of: ${FIXTURE_LIST.map((f) => f.name).join(", ")}` } };
     }
     fixture = body.fixture;
-    input = readFixture(body.fixture, deps.fixtureRoot);
+    try {
+      input = readFixture(body.fixture);
+    } catch (err) {
+      Sentry.captureException(err);
+      return { status: 500, body: { error: "Could not read the saved page." } };
+    }
   } else if (typeof body.url === "string") {
     if (!isPublicHttpUrl(body.url)) return { status: 400, body: { error: "Send a public http(s) rules page URL." } };
     input = body.url.trim();
@@ -89,5 +93,5 @@ export async function handleCheck(rawBody: string, deps: CheckDeps = {}): Promis
 }
 
 export function fixtureMenu(): { name: string; label: string; source: string }[] {
-  return FIXTURE_LIST.map((f) => ({ ...f }));
+  return FIXTURE_LIST.map(({ name, label, source }) => ({ name, label, source }));
 }

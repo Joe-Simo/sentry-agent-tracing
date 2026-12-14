@@ -4,7 +4,8 @@
  */
 import * as Sentry from "@sentry/node";
 
-Sentry.init({
+// Guarded so `tsx --import ./src/instrument.ts` plus the import in server.ts init once.
+if (!Sentry.isInitialized()) Sentry.init({
   dsn: process.env.SENTRY_DSN || undefined,
   environment: process.env.SENTRY_ENVIRONMENT ?? "development",
   // Tracing must be on for Agent Tracing; vercelAIIntegration is then on by default.
